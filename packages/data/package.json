@@ -1,0 +1,29 @@
+{
+  "name": "@svg-maps/data",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "svg.maps dataset contract \u2014 catalog of map SVGs (code, name, region, geo viewBox)",
+  "license": "MIT",
+  "author": {
+    "name": "hieudoanm",
+    "email": "hieu.doan.professional@gmail.com",
+    "url": "https://hieudoanm.github.io"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run --passWithNoTests",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "eslint": "10.16.0",
+    "prettier": "3.10.2",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

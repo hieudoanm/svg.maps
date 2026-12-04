@@ -1,0 +1,7 @@
+# svg.maps
+
+> A collection of country and world maps as clean, resolution-independent SVGs — browsable and downloadable from a static site.
+
+- Site: https://hieudoanm.github.io/svg.maps/
+- Source: https://github.com/hieudoanm/svg.maps
+- License: MIT

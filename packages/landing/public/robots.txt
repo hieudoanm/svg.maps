@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hieudoanm.github.io/svg.maps/sitemap.xml

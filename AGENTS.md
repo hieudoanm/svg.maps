@@ -1,0 +1,43 @@
+# AGENTS.md — svg.maps
+
+A collection of country/world map SVGs with a shared catalog contract
+(`packages/data`) and a Next.js static-export gallery (`packages/landing`).
+Migrated from `drive/images/svg/maps`.
+
+## Structure
+
+```text
+svg.maps/
+├── packages/
+│   ├── landing/   # @svg-maps/landing — Next.js 16 static export → GitHub Pages (/svg.maps)
+│   └── data/      # @svg-maps/data — SvgMap catalog contract + search helpers
+├── scripts/generate-maps.py  # regenerates packages/data/src/maps.ts
+├── Makefile       # install / lint / test / build
+└── .github/workflows/ci.yaml # landing-build + data jobs
+```
+
+## Commands
+
+```bash
+pnpm install && pnpm typecheck && pnpm lint && pnpm test && pnpm build
+python3 scripts/generate-maps.py   # after adding/removing SVGs in public/maps
+```
+
+## Conventions
+
+- pnpm + Turborepo; packages are `@svg-maps/landing` and `@svg-maps/data`.
+- `packages/data/src/maps.ts` is **generated** — never edit by hand; update the
+  name/region table in `scripts/generate-maps.py` and re-run it.
+- SVGs live in `packages/landing/public/maps/<code>.svg`; the filename stem is
+  the catalog `code` and the `/maps/<code>/` slug.
+- `basePath` is `/svg.maps` in production; `public/` files bypass it — always
+  use `src/lib/paths.ts` helpers (`mapUrl`, `BASE`) for asset URLs.
+- Landing `src/components/molecules/` are byte-identical across
+  `hieudoanm/*/packages/landing` repos — do not fork; pass content via props.
+- Husky pre-commit runs lint-staged (prettier); commit-msg enforces
+  Conventional Commits.
+
+## Validation
+
+`pnpm typecheck && pnpm lint && pnpm test && pnpm build` must pass; build emits
+`packages/landing/out/` with ~124 static pages (home + one per map + sitemap).
