@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Generate packages/data/src/maps.ts by scanning
-packages/landing/public/maps/<region>/<code>.svg.
-Region comes from the parent folder; names come from NAMES below."""
+packages/landing/public/maps/<region>/<group>/<code>.svg
+(world/ files sit directly under world/).
+Region and group come from the folder path; names come from NAMES below."""
 import os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAPS_DIR = os.path.join(ROOT, "packages/landing/public/maps")
 OUT = os.path.join(ROOT, "packages/data/src/maps.ts")
 
-# Folder name -> catalog region
+# Top-level folder name -> catalog region
 FOLDERS = {
     "africa": "Africa",
     "americas": "Americas",
@@ -16,6 +17,33 @@ FOLDERS = {
     "europe": "Europe",
     "oceania": "Oceania",
     "world": "World",
+}
+
+# Subregion folder slug -> display name (world/ has no subregion level)
+GROUPS = {
+    "northern-africa": "Northern Africa",
+    "western-africa": "Western Africa",
+    "middle-africa": "Middle Africa",
+    "eastern-africa": "Eastern Africa",
+    "southern-africa": "Southern Africa",
+    "north-america": "North America",
+    "central-america": "Central America",
+    "caribbean": "Caribbean",
+    "south-america": "South America",
+    "western-asia": "Western Asia",
+    "central-asia": "Central Asia",
+    "southern-asia": "Southern Asia",
+    "south-eastern-asia": "South-Eastern Asia",
+    "eastern-asia": "Eastern Asia",
+    "northern-asia": "Northern Asia",
+    "northern-europe": "Northern Europe",
+    "western-europe": "Western Europe",
+    "eastern-europe": "Eastern Europe",
+    "southern-europe": "Southern Europe",
+    "australia-new-zealand": "Australia & New Zealand",
+    "melanesia": "Melanesia",
+    "micronesia": "Micronesia",
+    "polynesia": "Polynesia",
 }
 
 # code -> display name
@@ -259,19 +287,31 @@ def main():
     entries = []
     for folder, region in FOLDERS.items():
         d = os.path.join(MAPS_DIR, folder)
-        for fn in sorted(os.listdir(d)):
-            if not fn.endswith(".svg"):
-                continue
-            code = fn[:-4]
-            name = NAMES.get(code)
-            if name is None:
-                sys.exit(f"no display name for {folder}/{fn} — add it to NAMES")
-            geo, w, h = parse_svg(os.path.join(d, fn))
-            entries.append((code, name, region, f"{folder}/{fn}", geo, w, h))
-    entries.sort(key=lambda e: (e[2], e[1].lower()))
+        for dirpath, _dirs, files in os.walk(d):
+            for fn in sorted(files):
+                if not fn.endswith(".svg"):
+                    continue
+                rel = os.path.relpath(os.path.join(dirpath, fn), MAPS_DIR)
+                parts = rel.split(os.sep)
+                code = fn[:-4]
+                name = NAMES.get(code)
+                if name is None:
+                    sys.exit(f"no display name for {rel} — add it to NAMES")
+                group = None
+                if len(parts) == 3:
+                    group = GROUPS.get(parts[1])
+                    if group is None:
+                        sys.exit(f"unknown group folder {parts[1]} in {rel}")
+                elif len(parts) != 2:
+                    sys.exit(f"unexpected depth for {rel}")
+                geo, w, h = parse_svg(os.path.join(dirpath, fn))
+                entries.append(
+                    (code, name, region, group, rel.replace(os.sep, "/"), geo, w, h)
+                )
+    entries.sort(key=lambda e: (e[2], e[3] or "", e[1].lower()))
 
     out = [
-        "// Generated from packages/landing/public/maps/<region>/<code>.svg",
+        "// Generated from packages/landing/public/maps/<region>/<group>/<code>.svg",
         "// — do not edit by hand. Regenerate with scripts/generate-maps.py",
         "// when SVGs are added, removed, or moved between folders.",
         "",
@@ -288,6 +328,8 @@ def main():
         "  code: string;",
         "  name: string;",
         "  region: MapRegion;",
+        "  /** Subregion folder name (null for world/ continent maps). */",
+        "  group: string | null;",
         "  /** Path inside packages/landing/public/maps/. */",
         "  file: string;",
         "  /** mapsvg:geoViewBox — 'minLon minLat maxLon maxLat' (null for amCharts maps). */",
@@ -307,8 +349,9 @@ def main():
         "",
         "export const MAPS: readonly SvgMap[] = [",
     ]
-    for code, name, region, file, geo, w, h in entries:
+    for code, name, region, group, file, geo, w, h in entries:
         geo_s = f'"{geo}"' if geo else "null"
+        g_s = f'"{group}"' if group else "null"
         w_s = repr(w) if w is not None else "null"
         h_s = repr(h) if h is not None else "null"
         out += [
@@ -316,6 +359,7 @@ def main():
             f'    code: "{code}",',
             f'    name: "{name}",',
             f'    region: "{region}",',
+            f"    group: {g_s},",
             f'    file: "{file}",',
             f"    geoViewBox: {geo_s},",
             f"    width: {w_s},",

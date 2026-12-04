@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { getMap, MAPS, MAP_REGIONS, mapsInRegion, searchMaps } from '../src';
+import type { MapRegion } from '../src';
 
-const FOLDER: Record<string, string> = {
+const FOLDER: Record<MapRegion, string> = {
   Africa: 'africa',
   Americas: 'americas',
   Asia: 'asia',
@@ -10,15 +11,25 @@ const FOLDER: Record<string, string> = {
   World: 'world',
 };
 
+const slug = (s: string): string =>
+  s
+    .toLowerCase()
+    .replace(/&/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
 describe('map catalog contract', () => {
   it('has 214 entries with unique codes', () => {
     expect(MAPS).toHaveLength(214);
     expect(new Set(MAPS.map((m) => m.code)).size).toBe(MAPS.length);
   });
 
-  it('file paths live in the region folder and end in <code>.svg', () => {
+  it('file paths match <region>/<group>/<code>.svg', () => {
     for (const m of MAPS) {
-      expect(m.file).toBe(`${FOLDER[m.region]}/${m.code}.svg`);
+      const expected = m.group
+        ? `${FOLDER[m.region]}/${slug(m.group)}/${m.code}.svg`
+        : `world/${m.code}.svg`;
+      expect(m.file).toBe(expected);
     }
   });
 

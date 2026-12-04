@@ -3,11 +3,33 @@
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import type { FC } from 'react';
-import { MAP_REGIONS, searchMaps } from '@svg-maps/data';
-import type { MapRegion } from '@svg-maps/data';
+import { MAP_REGIONS, MAPS, searchMaps } from '@svg-maps/data';
+import type { MapRegion, SvgMap } from '@svg-maps/data';
 import { mapUrl } from '@/lib/paths';
 
 const ALL = 'All regions';
+
+const MapCard: FC<{ map: SvgMap }> = ({ map: m }) => (
+  <Link
+    href={`/maps/${m.code}/`}
+    className="card rounded-box border border-base-300 bg-base-200 hover:border-primary/50 group flex flex-col overflow-hidden transition-colors">
+    <div className="bg-base-100 flex aspect-[4/3] items-center justify-center p-4">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={mapUrl(m.file)}
+        alt={`${m.name} map`}
+        loading="lazy"
+        className="max-h-full max-w-full object-contain transition-transform group-hover:scale-105"
+      />
+    </div>
+    <div className="px-3 py-2.5">
+      <div className="text-sm font-semibold">{m.name}</div>
+      <div className="text-base-content/50 text-xs">
+        {m.code}.svg · {m.region}
+      </div>
+    </div>
+  </Link>
+);
 
 const MapGallery: FC = () => {
   const [query, setQuery] = useState('');
@@ -15,12 +37,32 @@ const MapGallery: FC = () => {
 
   const maps = useMemo(
     () =>
-      searchMaps(
-        query,
-        region === ALL ? undefined : (region as MapRegion)
-      ),
+      searchMaps(query, region === ALL ? undefined : (region as MapRegion)),
     [query, region]
   );
+
+  const groups = useMemo(() => {
+    const byRegion = new Map<
+      MapRegion,
+      Map<string, SvgMap[]>
+    >();
+    for (const m of maps) {
+      const regionMap = byRegion.get(m.region) ?? new Map<string, SvgMap[]>();
+      const key = m.group ?? '';
+      const list = regionMap.get(key) ?? [];
+      list.push(m);
+      regionMap.set(key, list);
+      byRegion.set(m.region, regionMap);
+    }
+    return MAP_REGIONS.filter((r) => byRegion.has(r)).map((r) => ({
+      region: r,
+      subgroups: [...(byRegion.get(r)?.entries() ?? [])].map(
+        ([group, list]) => ({ group, maps: list })
+      ),
+    }));
+  }, [maps]);
+
+  const total = MAPS.length;
 
   return (
     <div>
@@ -49,34 +91,39 @@ const MapGallery: FC = () => {
         </select>
       </div>
 
-      <p className="text-base-content/60 mb-6 text-center text-sm" aria-live="polite">
-        {maps.length} {maps.length === 1 ? 'map' : 'maps'}
+      <p
+        className="text-base-content/60 mb-6 text-center text-sm"
+        aria-live="polite">
+        {maps.length} of {total} {total === 1 ? 'map' : 'maps'}
       </p>
 
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-        {maps.map((m) => (
-          <Link
-            key={m.code}
-            href={`/maps/${m.code}/`}
-            className="card rounded-box border border-base-300 bg-base-200 hover:border-primary/50 group flex flex-col overflow-hidden transition-colors">
-            <div className="bg-base-100 flex aspect-[4/3] items-center justify-center p-4">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={mapUrl(m.file)}
-                alt={`${m.name} map`}
-                loading="lazy"
-                className="max-h-full max-w-full object-contain transition-transform group-hover:scale-105"
-              />
-            </div>
-            <div className="px-3 py-2.5">
-              <div className="text-sm font-semibold">{m.name}</div>
-              <div className="text-base-content/50 text-xs">
-                {m.code}.svg · {m.region}
+      {groups.map((g) => (
+        <section key={g.region} className="mb-12 last:mb-0">
+          <div className="mb-5 flex items-baseline gap-3">
+            <h2 className="text-xl font-bold tracking-tight">{g.region}</h2>
+            <span className="text-base-content/50 text-sm">
+              {g.subgroups.reduce((n, s) => n + s.maps.length, 0)}{' '}
+              {g.subgroups.reduce((n, s) => n + s.maps.length, 0) === 1
+                ? 'map'
+                : 'maps'}
+            </span>
+          </div>
+          {g.subgroups.map((s) => (
+            <div key={s.group || 'world'} className="mb-8 last:mb-0">
+              {s.group && (
+                <h3 className="text-base-content/70 mb-4 text-sm font-semibold tracking-wide uppercase">
+                  {s.group}
+                </h3>
+              )}
+              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+                {s.maps.map((m) => (
+                  <MapCard key={m.code} map={m} />
+                ))}
               </div>
             </div>
-          </Link>
-        ))}
-      </div>
+          ))}
+        </section>
+      ))}
 
       {maps.length === 0 && (
         <p className="text-base-content/60 py-16 text-center">

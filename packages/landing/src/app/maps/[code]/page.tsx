@@ -53,7 +53,8 @@ const MapPage: FC<MapPageProps> = async ({ params }) => {
             <code className="bg-base-200 rounded px-1.5 py-0.5">
               {map.file.split('/').pop()}
             </code>{' '}
-            · {map.region}
+            · {map.group ? `${map.group} · ` : ''}
+            {map.region}
             {map.geoViewBox && (
               <>
                 {' '}

@@ -11,7 +11,7 @@ Migrated from `drive/images/svg/maps` (120 MapSVG-style SVGs).
 svg.maps/
 ├── packages/
 │   ├── landing/          # @svg-maps/landing — Next.js 16 static export → GitHub Pages
-│   │   └── public/maps/  # <region>/<code>.svg — africa/ americas/ asia/ europe/ oceania/ world/
+│   │   └── public/maps/  # <region>/<group>/<code>.svg — e.g. europe/western-europe/fra.svg
 │   └── data/             # @svg-maps/data — the map catalog contract (TS)
 ├── scripts/
 │   └── generate-maps.py  # regenerate packages/data/src/maps.ts from the SVGs
@@ -24,13 +24,15 @@ svg.maps/
 `src/maps.ts` is the shared contract: one `SvgMap` entry per file (214 maps) with
 
 - `code` — file stem / URL slug (`/maps/<code>/`, e.g. `can`, `dza`, `world`)
+- `group` — subregion folder name (`Western Europe`, `Caribbean`, …; null for
+  the world/ continent maps)
 - `name` — display name
 - `region` — `Africa | Americas | Asia | Europe | Oceania | World`
 - `file` — SVG filename, `geoViewBox`, `width`, `height`
 
 Helpers: `getMap(code)`, `mapsInRegion(region)`, `searchMaps(query, region?)`.
 
-The SVG files themselves live in `packages/landing/public/maps/<region>/` so
+The SVG files themselves live in `packages/landing/public/maps/<region>/<group>/` so
 they are served as static assets and downloadable directly. The catalog mixes
 two sources: the original MapSVG exports (`mapsvg:geoViewBox` metadata) and
 country/territory maps from [amCharts](https://www.amcharts.com/svg-maps/)

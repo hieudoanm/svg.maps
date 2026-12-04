@@ -10,7 +10,7 @@ Migrated from `drive/images/svg/maps`.
 svg.maps/
 ├── packages/
 │   ├── landing/   # @svg-maps/landing — Next.js 16 static export → GitHub Pages (/svg.maps)
-│   │   └── public/maps/<region>/<code>.svg   # africa americas asia europe oceania world
+│   │   └── public/maps/<region>/<group>/<code>.svg  # e.g. europe/western-europe/fra.svg
 │   └── data/      # @svg-maps/data — SvgMap catalog contract + search helpers
 ├── scripts/generate-maps.py  # regenerates packages/data/src/maps.ts
 ├── Makefile       # install / lint / test / build
@@ -29,8 +29,9 @@ python3 scripts/generate-maps.py   # after adding/removing SVGs in public/maps
 - pnpm + Turborepo; packages are `@svg-maps/landing` and `@svg-maps/data`.
 - `packages/data/src/maps.ts` is **generated** — never edit by hand; update the
   name/region table in `scripts/generate-maps.py` and re-run it.
-- SVGs live in `packages/landing/public/maps/<region>/<code>.svg`; the folder is
-  the catalog `region`, the stem is `code` and the `/maps/<code>/` slug.
+- SVGs live in `packages/landing/public/maps/<region>/<group>/<code>.svg`
+  (`world/` files sit directly under `world/`); folders map to the catalog
+  `region`/`group`, the stem is `code` and the `/maps/<code>/` slug.
   Two sources: MapSVG exports and amCharts (CC BY 4.0 — keep the attribution
   on the home page).
 - `basePath` is `/svg.maps` in production; `public/` files bypass it — always
