@@ -17,5 +17,3 @@ Specification and reference documentation for the svg.maps repository.
 | [10-implementation-plan.md](10-implementation-plan.md) | Milestones and delivered state |
 | [11-deployment.md](11-deployment.md) | GitHub Pages deploy, CI pipeline |
 | [12-operations.md](12-operations.md) | Day-2 commands: adding maps, regenerating catalog |
-| [architecture.md](architecture.md) | Architecture deep-dive (condensed) |
-| [operations.md](operations.md) | Operations runbook (condensed) |
