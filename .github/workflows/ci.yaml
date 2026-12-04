@@ -61,6 +61,19 @@ jobs:
         with:
           path: packages/landing/out
 
+  landing-deploy:
+    name: Landing - Deploy Page
+    needs: landing-build
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v5.0.1
+
   data:
     name: Data - Lint & Test
     runs-on: ubuntu-latest
