@@ -1,5 +1,7 @@
 # svg.maps
 
+[![CI](https://github.com/hieudoanm/svg.maps/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/svg.maps/actions/workflows/ci.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 A collection of country and world maps as clean, resolution-independent SVGs —
 plus a static gallery site to browse, preview, and download them.
 
@@ -72,3 +74,7 @@ python3 scripts/generate-maps.py
   never the output.
 - Landing `src/components/molecules/` files are byte-identical across
   `hieudoanm/*/packages/landing` repos — do not fork; pass content via props.
+
+## License
+
+[MIT](LICENSE)
