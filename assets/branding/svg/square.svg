@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <defs>
+    <pattern id="sqgrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#e6e8ed" stroke-opacity=".045"/>
+    </pattern>
+    <linearGradient id="sqbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1B1E26"/>
+      <stop offset="1" stop-color="#14161B"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1080" height="1080" fill="url(#sqbg)"/>
+  <rect width="1080" height="1080" fill="url(#sqgrid)"/>
+
+  <!-- Header -->
+  <g font-family="Arial, Helvetica, sans-serif" fill="#e6e8ed">
+    <text x="72" y="76" font-size="17" font-weight="700" letter-spacing="3">SVG.MAPS</text>
+    <text x="1008" y="76" text-anchor="end" font-size="12" letter-spacing="2" fill="#e6e8ed">github.com/hieudoanm/svg.maps</text>
+  </g>
+  <path d="M72 100H1008" stroke="#e6e8ed" stroke-opacity=".18"/>
+
+  <!-- Mark in rounded box + title, centered as a group -->
+  <g transform="translate(330 215) scale(6.5625)">
+      <rect width="64" height="64" rx="14" fill="#14B8A6"/>
+      <!-- PiMapTrifold (react-icons/pi), 256 viewBox scaled into the tile -->
+      <g transform="translate(8,8) scale(0.1875)" fill="#181A20">
+        <path d="M228.92,49.69a8,8,0,0,0-6.86-1.45L160.93,63.52,99.58,32.84a8,8,0,0,0-5.52-.6l-64,16A8,8,0,0,0,24,56V200a8,8,0,0,0,9.94,7.76l61.13-15.28,61.35,30.68A8.15,8.15,0,0,0,160,224a8,8,0,0,0,1.94-.24l64-16A8,8,0,0,0,232,200V56A8,8,0,0,0,228.92,49.69ZM104,52.94l48,24V203.06l-48-24ZM40,62.25l48-12v127.5l-48,12Zm176,131.5-48,12V78.25l48-12Z"/>
+      </g>
+  </g>
+  <text x="540" y="780" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="73" font-weight="700" letter-spacing="7" fill="#e6e8ed">SVG.MAPS</text>
+
+  <!-- Footer -->
+  <path d="M72 940H1008" stroke="#e6e8ed" stroke-opacity=".18"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#e6e8ed" letter-spacing="1.5">
+    <text x="72" y="978">@hieudoanm</text>
+    <text x="1008" y="978" text-anchor="end">hieudoanm.github.io/svg.maps/</text>
+  </g>
+</svg>
