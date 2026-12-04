@@ -62,7 +62,7 @@ const MapGallery: FC = () => {
             <div className="bg-base-100 flex aspect-[4/3] items-center justify-center p-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={mapUrl(m.code)}
+                src={mapUrl(m.file)}
                 alt={`${m.name} map`}
                 loading="lazy"
                 className="max-h-full max-w-full object-contain transition-transform group-hover:scale-105"

@@ -2,5 +2,5 @@
 export const BASE =
   process.env.NODE_ENV === 'production' ? '/svg.maps' : '';
 
-/** Public URL for a map SVG, e.g. mapUrl('can') → /svg.maps/maps/can.svg */
-export const mapUrl = (code: string): string => `${BASE}/maps/${code}.svg`;
+/** Public URL for a map SVG file, e.g. mapUrl('africa/ago.svg'). */
+export const mapUrl = (file: string): string => `${BASE}/maps/${file}`;

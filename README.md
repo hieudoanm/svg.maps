@@ -11,6 +11,7 @@ Migrated from `drive/images/svg/maps` (120 MapSVG-style SVGs).
 svg.maps/
 ├── packages/
 │   ├── landing/          # @svg-maps/landing — Next.js 16 static export → GitHub Pages
+│   │   └── public/maps/  # <region>/<code>.svg — africa/ americas/ asia/ europe/ oceania/ world/
 │   └── data/             # @svg-maps/data — the map catalog contract (TS)
 ├── scripts/
 │   └── generate-maps.py  # regenerate packages/data/src/maps.ts from the SVGs
@@ -20,17 +21,20 @@ svg.maps/
 
 ## The catalog (`packages/data`)
 
-`src/maps.ts` is the shared contract: one `SvgMap` entry per file with
+`src/maps.ts` is the shared contract: one `SvgMap` entry per file (214 maps) with
 
-- `code` — file stem / URL slug (`/maps/<code>/`, e.g. `usa`, `jpn`, `world`)
+- `code` — file stem / URL slug (`/maps/<code>/`, e.g. `can`, `dza`, `world`)
 - `name` — display name
 - `region` — `Africa | Americas | Asia | Europe | Oceania | World`
 - `file` — SVG filename, `geoViewBox`, `width`, `height`
 
 Helpers: `getMap(code)`, `mapsInRegion(region)`, `searchMaps(query, region?)`.
 
-The SVG files themselves live in `packages/landing/public/maps/` so they are
-served as static assets and downloadable directly.
+The SVG files themselves live in `packages/landing/public/maps/<region>/` so
+they are served as static assets and downloadable directly. The catalog mixes
+two sources: the original MapSVG exports (`mapsvg:geoViewBox` metadata) and
+country/territory maps from [amCharts](https://www.amcharts.com/svg-maps/)
+(CC BY 4.0 — credited on the site and here).
 
 ## Landing (`packages/landing`)
 
@@ -38,8 +42,8 @@ Next.js static export (`output: "export"`, `basePath: "/svg.maps"` in
 production) → GitHub Pages:
 
 - `/` — hero, searchable/filterable map gallery (`MapGallery`), features, CTA
-- `/maps/[code]/` — one prerendered page per map: preview, metadata, prev/next
-  navigation, direct `.svg` download
+- `/maps/[code]/` — one prerendered page per map (214): preview, metadata,
+  prev/next navigation, direct `.svg` download
 - `/sitemap.xml` — home + all map pages
 
 Asset URLs go through `src/lib/paths.ts` (`mapUrl(code)` etc.) because files in

@@ -1,15 +1,24 @@
 import { describe, expect, it } from 'vitest';
 import { getMap, MAPS, MAP_REGIONS, mapsInRegion, searchMaps } from '../src';
 
+const FOLDER: Record<string, string> = {
+  Africa: 'africa',
+  Americas: 'americas',
+  Asia: 'asia',
+  Europe: 'europe',
+  Oceania: 'oceania',
+  World: 'world',
+};
+
 describe('map catalog contract', () => {
-  it('has 120 entries with unique codes', () => {
-    expect(MAPS).toHaveLength(120);
+  it('has 214 entries with unique codes', () => {
+    expect(MAPS).toHaveLength(214);
     expect(new Set(MAPS.map((m) => m.code)).size).toBe(MAPS.length);
   });
 
-  it('file names match code stems and end in .svg', () => {
+  it('file paths live in the region folder and end in <code>.svg', () => {
     for (const m of MAPS) {
-      expect(m.file).toBe(`${m.code}.svg`);
+      expect(m.file).toBe(`${FOLDER[m.region]}/${m.code}.svg`);
     }
   });
 
@@ -21,6 +30,7 @@ describe('map catalog contract', () => {
 
   it('getMap resolves known codes only', () => {
     expect(getMap('can')?.name).toBe('Canada');
+    expect(getMap('dza')?.name).toBe('Algeria');
     expect(getMap('zzz')).toBeUndefined();
   });
 
@@ -33,8 +43,15 @@ describe('map catalog contract', () => {
 
   it('mapsInRegion filters correctly', () => {
     expect(mapsInRegion('Oceania').map((m) => m.code).sort()).toEqual([
+      'asm',
       'aus',
+      'cck',
+      'gum',
+      'mnp',
       'nzl',
+      'pyf',
+      'slb',
+      'wsm',
     ]);
   });
 });

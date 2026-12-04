@@ -51,7 +51,7 @@ const MapPage: FC<MapPageProps> = async ({ params }) => {
           </h1>
           <p className="text-base-content/60 mt-2 text-sm">
             <code className="bg-base-200 rounded px-1.5 py-0.5">
-              {map.file}
+              {map.file.split('/').pop()}
             </code>{' '}
             · {map.region}
             {map.geoViewBox && (
@@ -66,8 +66,8 @@ const MapPage: FC<MapPageProps> = async ({ params }) => {
           </p>
         </div>
         <a
-          href={mapUrl(map.code)}
-          download={map.file}
+          href={mapUrl(map.file)}
+          download={map.file.split('/').pop()}
           className="btn btn-primary gap-1.5">
           <PiDownloadSimple className="h-4 w-4" /> Download SVG
         </a>
@@ -76,7 +76,7 @@ const MapPage: FC<MapPageProps> = async ({ params }) => {
       <div className="card rounded-box border border-base-300 bg-base-200 flex items-center justify-center p-8 md:p-14">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={mapUrl(map.code)}
+          src={mapUrl(map.file)}
           alt={`${map.name} map`}
           className="max-h-[70vh] w-full object-contain"
         />

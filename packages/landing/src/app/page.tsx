@@ -71,6 +71,17 @@ const HomePage: NextPage = () => (
         description="Search by country name or filter by region — every card links to a dedicated page with the full-size map and a direct SVG download."
       />
       <MapGallery />
+      <p className="text-base-content/50 mt-6 text-center text-xs">
+        Original MapSVG outlines plus maps from{' '}
+        <a
+          href="https://www.amcharts.com/svg-maps/"
+          target="_blank"
+          rel="noreferrer"
+          className="link">
+          amCharts
+        </a>{' '}
+        (CC BY 4.0).
+      </p>
     </section>
 
     <Features
