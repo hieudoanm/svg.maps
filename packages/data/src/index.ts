@@ -1,4 +1,4 @@
-export type { MapRegion, SvgMap } from './maps';
+export type { MapRegion, SvgMap, SvgMapVariant } from './maps';
 export { MAPS, MAP_REGIONS } from './maps';
 
 import { MAPS } from './maps';

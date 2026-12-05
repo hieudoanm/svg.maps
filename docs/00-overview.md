@@ -25,7 +25,7 @@ exports) into a standalone repository with a shared catalog contract
 
 ## Scale
 
-- **214 maps** across 6 regions (Africa, Americas, Asia, Europe, Oceania,
+- **226 maps** across 6 regions (Africa, Americas, Asia, Europe, Oceania,
   World) and ~30 subregion groups.
 - ~216 prerendered static pages (home + one page per map + sitemap).
 - Two SVG sources: original MapSVG exports (`mapsvg:geoViewBox` metadata) and

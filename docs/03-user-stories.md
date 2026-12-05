@@ -19,7 +19,8 @@
 ## Maintainer (repo owner)
 
 - **US-7** As a maintainer, I want to drop an SVG into
-  `public/maps/<region>/<group>/` and re-run one command so that the catalog
+  `public/maps/<region>/<group>/` (or `public/variants/<id>/<region>/`)
+  and re-run one command so that the catalog
   and site update automatically. *Acceptance:* `python3
   scripts/generate-maps.py` regenerates `maps.ts`; build emits a new
   `/maps/<code>/` page.

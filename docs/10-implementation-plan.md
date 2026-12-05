@@ -3,7 +3,9 @@
 ## Delivered
 
 - [x] Migrate 120 MapSVG exports + amCharts country maps into
-      `packages/landing/public/maps/<region>/<group>/` (214 total).
+      `packages/landing/public/maps/<region>/<group>/` (214 standard + 12
+      variant-only entries; 195 hexagon variants under
+      `public/variants/hexagon/`).
 - [x] `scripts/generate-maps.py` — folder→region/group mapping, `NAMES` table,
       `mapsvg:geoViewBox` parsing, `maps.ts` emission.
 - [x] `@svg-maps/data` package — types, `MAPS`, `MAP_REGIONS`, lookup/search

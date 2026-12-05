@@ -8,8 +8,9 @@ There is no backend API. The "API" surface is the static site itself plus the
 | Route | Description |
 | ----- | ----------- |
 | `/` | Gallery: search + region filter + map grid |
-| `/maps/<code>/` | Map detail page (214 prerendered entries) |
+| `/maps/<code>/` | Map detail page (226 prerendered entries) |
 | `/maps/<region>/<group>/<code>.svg` | Raw SVG asset (download) |
+| `/variants/<id>/<region>/<code>.svg` | Variant SVG asset (download) |
 | `/sitemap.xml` | Home + all map pages |
 | `/robots.txt` | Allow all + sitemap pointer |
 | `404` | `not-found` page for unknown codes |
@@ -29,7 +30,7 @@ searchMaps(query: string, region?: MapRegion): SvgMap[]
 
 ## Conventions for consumers
 
-- Always build asset URLs via `mapUrl(file)` / `BASE` from
+- Always build asset URLs via `mapUrl(file)` / `variantUrl(file)` / `BASE` from
   `packages/landing/src/lib/paths.ts` — `public/` files bypass `basePath`.
 - `transpilePackages: ['@svg-maps/data']` lets Next consume the TS source
   directly; no build step is needed for the data package.

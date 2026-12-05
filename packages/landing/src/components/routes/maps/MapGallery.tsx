@@ -5,31 +5,46 @@ import { useMemo, useState } from 'react';
 import type { FC } from 'react';
 import { MAP_REGIONS, MAPS, searchMaps } from '@svg-maps/data';
 import type { MapRegion, SvgMap } from '@svg-maps/data';
-import { mapUrl } from '@/lib/paths';
+import { mapUrl, variantUrl } from '@/lib/paths';
 
 const ALL = 'All regions';
 
-const MapCard: FC<{ map: SvgMap }> = ({ map: m }) => (
-  <Link
-    href={`/maps/${m.code}/`}
-    className="card rounded-box border border-base-300 bg-base-200 hover:border-primary/50 group flex flex-col overflow-hidden transition-colors">
-    <div className="bg-base-100 flex aspect-[4/3] items-center justify-center p-4">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={mapUrl(m.file)}
-        alt={`${m.name} map`}
-        loading="lazy"
-        className="max-h-full max-w-full object-contain transition-transform group-hover:scale-105"
-      />
-    </div>
-    <div className="px-3 py-2.5">
-      <div className="text-sm font-semibold">{m.name}</div>
-      <div className="text-base-content/50 text-xs">
-        {m.code}.svg · {m.region}
+const thumbnail = (m: SvgMap): { src: string; alt: string } =>
+  m.file
+    ? { src: mapUrl(m.file), alt: `${m.name} map` }
+    : {
+        src: variantUrl(m.variants![0].file),
+        alt: `${m.name} ${m.variants![0].label.toLowerCase()} map`,
+      };
+
+const MapCard: FC<{ map: SvgMap }> = ({ map: m }) => {
+  const thumb = thumbnail(m);
+  return (
+    <Link
+      href={`/maps/${m.code}/`}
+      className="card rounded-box border border-base-300 bg-base-200 hover:border-primary/50 group flex flex-col overflow-hidden transition-colors">
+      <div className="bg-base-100 flex aspect-[4/3] items-center justify-center p-4">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={thumb.src}
+          alt={thumb.alt}
+          loading="lazy"
+          className="max-h-full max-w-full object-contain transition-transform group-hover:scale-105"
+        />
       </div>
-    </div>
-  </Link>
-);
+      <div className="px-3 py-2.5">
+        <div className="text-sm font-semibold">{m.name}</div>
+        <div className="text-base-content/50 text-xs">
+          {m.code}.svg
+          {m.variants?.length
+            ? ` · +${m.variants.length > 1 ? `${m.variants.length} variants` : m.variants[0].label.toLowerCase()}`
+            : ''}{' '}
+          · {m.region}
+        </div>
+      </div>
+    </Link>
+  );
+};
 
 const MapGallery: FC = () => {
   const [query, setQuery] = useState('');

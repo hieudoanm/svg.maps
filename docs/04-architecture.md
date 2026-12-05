@@ -7,6 +7,7 @@ svg.maps/
 ├── packages/
 │   ├── landing/    # @svg-maps/landing — Next.js 16 static export
 │   │   ├── public/maps/<region>/<group>/<code>.svg   # the SVG assets
+│   │   └── public/variants/<id>/<region>/<code>.svg    # variant renderings
 │   │   └── src/
 │   │       ├── app/               # /, /maps/[code]/, sitemap, error pages
 │   │       ├── components/        # molecules/ (shared, byte-identical) + routes/maps/MapGallery
@@ -47,16 +48,19 @@ actions/upload-pages-artifact → GitHub Pages (/svg.maps)
 
 ---
 
-- **`@svg-maps/data`** — generated `maps.ts` catalog (214 `SvgMap` entries:
-  code/name/region/group/file/geoViewBox) + `getMap`/`mapsInRegion`/
+- **`@svg-maps/data`** — generated `maps.ts` catalog (226 `SvgMap` entries:
+  code/name/region/group/file/geoViewBox/variants) + `getMap`/`mapsInRegion`/
   `searchMaps`. Source of truth for both tests and site.
-- **`scripts/generate-maps.py`** — scans `packages/landing/public/maps/`,
-  maps folders → region/group via `FOLDERS`/`GROUPS`, names via `NAMES`,
-  parses `mapsvg:geoViewBox`, emits `maps.ts`.
+- **`scripts/generate-maps.py`** — scans `packages/landing/public/maps/`
+  and `public/variants/<id>/<region>/`, maps folders → region/group via
+  `FOLDERS`/`GROUPS`, names via `NAMES`, parses `mapsvg:geoViewBox`,
+  attaches variants to same-code entries (variant-only codes get
+  `file: null` + a `VARIANT_ONLY_GROUPS` subregion), emits `maps.ts`.
 - **`@svg-maps/landing`** — Next.js 16 static export; `transpilePackages`
   consumes the data package's TS source directly. `/` gallery +
   `/maps/[code]/` per-map pages via `generateStaticParams`.
-- **Assets** — SVGs in `public/maps/` bypass `basePath`; all URLs go through
-  `src/lib/paths.ts` (`BASE`, `mapUrl`).
+- **Assets** — SVGs in `public/maps/` and `public/variants/` bypass
+  `basePath`; all URLs go through `src/lib/paths.ts` (`BASE`, `mapUrl`,
+  `variantUrl`).
 - **Deploy** — `out/` → `actions/upload-pages-artifact` → GitHub Pages at
   `/svg.maps` on every master push.

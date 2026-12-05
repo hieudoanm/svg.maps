@@ -13,7 +13,8 @@ Migrated from `drive/images/svg/maps` (120 MapSVG-style SVGs).
 svg.maps/
 ├── packages/
 │   ├── landing/          # @svg-maps/landing — Next.js 16 static export → GitHub Pages
-│   │   └── public/maps/  # <region>/<group>/<code>.svg — e.g. europe/western-europe/fra.svg
+│   │   ├── public/maps/      # <region>/<group>/<code>.svg — e.g. europe/western-europe/fra.svg
+│   │   └── public/variants/  # <id>/<region>/<code>.svg — variant renderings (hexagon/…)
 │   └── data/             # @svg-maps/data — the map catalog contract (TS)
 ├── scripts/
 │   └── generate-maps.py  # regenerate packages/data/src/maps.ts from the SVGs
@@ -23,19 +24,23 @@ svg.maps/
 
 ## The catalog (`packages/data`)
 
-`src/maps.ts` is the shared contract: one `SvgMap` entry per file (214 maps) with
+`src/maps.ts` is the shared contract: one `SvgMap` entry per file (226 maps) with
 
 - `code` — file stem / URL slug (`/maps/<code>/`, e.g. `can`, `dza`, `world`)
 - `group` — subregion folder name (`Western Europe`, `Caribbean`, …; null for
   the world/ continent maps)
 - `name` — display name
 - `region` — `Africa | Americas | Asia | Europe | Oceania | World`
-- `file` — SVG filename, `geoViewBox`, `width`, `height`
+- `file` — SVG path inside `public/maps/` (`null` for variant-only maps)
+- `geoViewBox`, `width`, `height`
+- `variants` — optional `SvgMapVariant[]` (`id`, `label`, `file` inside
+  `public/variants/`, `width`, `height`) — e.g. the 195 hexagon cartograms
 
 Helpers: `getMap(code)`, `mapsInRegion(region)`, `searchMaps(query, region?)`.
 
-The SVG files themselves live in `packages/landing/public/maps/<region>/<group>/` so
-they are served as static assets and downloadable directly. The catalog mixes
+The SVG files themselves live in `packages/landing/public/maps/<region>/<group>/`
+(standard outlines) and `packages/landing/public/variants/<id>/<region>/`
+(variants) so they are served as static assets and downloadable directly. The catalog mixes
 two sources: the original MapSVG exports (`mapsvg:geoViewBox` metadata) and
 country/territory maps from [amCharts](https://www.amcharts.com/svg-maps/)
 (CC BY 4.0 — credited on the site and here).
@@ -46,7 +51,7 @@ Next.js static export (`output: "export"`, `basePath: "/svg.maps"` in
 production) → GitHub Pages:
 
 - `/` — hero, searchable/filterable map gallery (`MapGallery`), features, CTA
-- `/maps/[code]/` — one prerendered page per map (214): preview, metadata,
+- `/maps/[code]/` — one prerendered page per map (226): preview, metadata,
   prev/next navigation, direct `.svg` download
 - `/sitemap.xml` — home + all map pages
 

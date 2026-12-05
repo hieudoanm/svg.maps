@@ -4,3 +4,6 @@ export const BASE =
 
 /** Public URL for a map SVG file, e.g. mapUrl('africa/ago.svg'). */
 export const mapUrl = (file: string): string => `${BASE}/maps/${file}`;
+
+/** Public URL for a variant SVG file, e.g. variantUrl('hexagon/europe/fra.svg'). */
+export const variantUrl = (file: string): string => `${BASE}/variants/${file}`;

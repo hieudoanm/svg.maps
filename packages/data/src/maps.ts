@@ -17,10 +17,23 @@ export interface SvgMap {
   region: MapRegion;
   /** Subregion folder name (null for world/ continent maps). */
   group: string | null;
-  /** Path inside packages/landing/public/maps/. */
-  file: string;
+  /** Path inside packages/landing/public/maps/ (null when the map only exists as variants). */
+  file: string | null;
   /** mapsvg:geoViewBox — 'minLon minLat maxLon maxLat' (null for amCharts maps). */
   geoViewBox: string | null;
+  width: number | null;
+  height: number | null;
+  /** Alternative renderings of the same map (e.g. hexagon cartograms). */
+  variants?: readonly SvgMapVariant[];
+}
+
+export interface SvgMapVariant {
+  /** Variant identifier, e.g. "hexagon". */
+  id: string;
+  /** Display label, e.g. "Hexagon". */
+  label: string;
+  /** Path inside packages/landing/public/variants/. */
+  file: string;
   width: number | null;
   height: number | null;
 }
@@ -44,6 +57,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "29.000204 -2.309240 30.850509 -4.470164",
     width: 612.73853,
     height: 711.88953,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/bdi.svg",
+        width: 285.4,
+        height: 343.4,
+      },
+    ],
   },
   {
     code: "com",
@@ -54,6 +76,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 964.0,
     height: 795.97,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/com.svg",
+        width: 255.96,
+        height: 190.4,
+      },
+    ],
   },
   {
     code: "dji",
@@ -64,6 +95,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 863.63,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/dji.svg",
+        width: 197.07,
+        height: 190.4,
+      },
+    ],
   },
   {
     code: "eri",
@@ -74,6 +114,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 964.0,
     height: 843.19,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/eri.svg",
+        width: 226.51,
+        height: 139.4,
+      },
+    ],
   },
   {
     code: "eth",
@@ -84,6 +133,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 964.0,
     height: 748.54,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/eth.svg",
+        width: 255.96,
+        height: 241.4,
+      },
+    ],
   },
   {
     code: "ken",
@@ -94,6 +152,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "33.909821 5.033421 41.906896 -4.679658",
     width: 457.63434,
     height: 580.54065,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/ken.svg",
+        width: 226.51,
+        height: 190.4,
+      },
+    ],
   },
   {
     code: "mdg",
@@ -104,6 +171,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 487.24,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/mdg.svg",
+        width: 255.96,
+        height: 496.4,
+      },
+    ],
   },
   {
     code: "mwi",
@@ -114,6 +190,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 393.86,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/mwi.svg",
+        width: 314.85,
+        height: 598.4,
+      },
+    ],
   },
   {
     code: "mus",
@@ -124,6 +209,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 640.8,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/mus.svg",
+        width: 357.71,
+        height: 377.48,
+      },
+    ],
   },
   {
     code: "moz",
@@ -134,6 +228,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "30.21555 -10.4712022 40.8391213 -26.8681621",
     width: 799.38,
     height: 1306.05,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/moz.svg",
+        width: 226.51,
+        height: 343.4,
+      },
+    ],
   },
   {
     code: "rwa",
@@ -144,6 +247,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "28.861754 -1.047375 30.899118 -2.839938",
     width: 682.26074,
     height: 594.52777,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/rwa.svg",
+        width: 167.62,
+        height: 190.4,
+      },
+    ],
   },
   {
     code: "syc",
@@ -154,6 +266,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 964.0,
     height: 628.7,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/syc.svg",
+        width: 358.71,
+        height: 441.65,
+      },
+    ],
   },
   {
     code: "som",
@@ -164,6 +285,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 734.49,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/som.svg",
+        width: 285.4,
+        height: 292.4,
+      },
+    ],
   },
   {
     code: "ssd",
@@ -174,6 +304,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 964.0,
     height: 723.16,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/ssd.svg",
+        width: 255.96,
+        height: 190.4,
+      },
+    ],
   },
   {
     code: "tza",
@@ -184,6 +323,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 964.0,
     height: 963.79,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/tza.svg",
+        width: 361.03,
+        height: 327.16,
+      },
+    ],
   },
   {
     code: "uga",
@@ -194,6 +342,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "29.573433 4.218628 35.033049 -1.482318",
     width: 568.54413,
     height: 593.63672,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/uga.svg",
+        width: 365.06,
+        height: 301.63,
+      },
+    ],
   },
   {
     code: "zmb",
@@ -204,6 +361,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "21.999371 -8.223577 33.706567 -18.080477",
     width: 697.96674,
     height: 600.56073,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/zmb.svg",
+        width: 255.96,
+        height: 241.4,
+      },
+    ],
   },
   {
     code: "zwe",
@@ -214,6 +380,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "25.236468 -15.608473 33.056935 -22.420971",
     width: 654.63501,
     height: 600.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/zwe.svg",
+        width: 255.96,
+        height: 190.4,
+      },
+    ],
   },
   {
     code: "ago",
@@ -224,6 +399,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "11.670375 -4.372036 24.083069 -18.042991",
     width: 612.3866,
     height: 684.8916,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/ago.svg",
+        width: 314.85,
+        height: 394.4,
+      },
+    ],
   },
   {
     code: "cmr",
@@ -234,6 +418,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "8.498293 12.872582 16.192723 1.652624",
     width: 792.53235,
     height: 1159.0942,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/cmr.svg",
+        width: 197.07,
+        height: 292.4,
+      },
+    ],
   },
   {
     code: "caf",
@@ -244,6 +437,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "14.421468 11.007742 27.464488 2.219468",
     width: 1174.9122,
     height: 792.64313,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/caf.svg",
+        width: 357.71,
+        height: 231.05,
+      },
+    ],
   },
   {
     code: "tcd",
@@ -254,6 +456,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "13.472495 23.451276 24.003215 7.440090",
     width: 503.77972,
     height: 792.54553,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/tcd.svg",
+        width: 314.85,
+        height: 394.4,
+      },
+    ],
   },
   {
     code: "cod",
@@ -264,6 +475,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "12.205166 5.387119 31.307673 -13.457585",
     width: 612.58331,
     height: 604.7099,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/cod.svg",
+        width: 226.51,
+        height: 241.4,
+      },
+    ],
   },
   {
     code: "gnq",
@@ -274,6 +494,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 964.0,
     height: 886.56,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/gnq.svg",
+        width: 285.4,
+        height: 292.4,
+      },
+    ],
   },
   {
     code: "gab",
@@ -284,6 +513,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 886.89,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/gab.svg",
+        width: 226.51,
+        height: 241.4,
+      },
+    ],
   },
   {
     code: "cog",
@@ -294,6 +532,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 824.36,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/cog.svg",
+        width: 255.96,
+        height: 292.4,
+      },
+    ],
   },
   {
     code: "stp",
@@ -304,6 +551,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 566.5,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/stp.svg",
+        width: 138.18,
+        height: 190.4,
+      },
+    ],
   },
   {
     code: "dza",
@@ -314,6 +570,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 963.5,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/dza.svg",
+        width: 361.63,
+        height: 273.78,
+      },
+    ],
   },
   {
     code: "egy",
@@ -324,6 +589,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 964.0,
     height: 945.37,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/egy.svg",
+        width: 314.85,
+        height: 445.4,
+      },
+    ],
   },
   {
     code: "lby",
@@ -334,6 +608,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 964.0,
     height: 934.91,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/lby.svg",
+        width: 358.71,
+        height: 260.15,
+      },
+    ],
   },
   {
     code: "mar",
@@ -344,6 +627,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "-17.107061 35.922390 -0.995761 20.768035",
     width: 612.51373,
     height: 654.53473,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/mar.svg",
+        width: 285.4,
+        height: 292.4,
+      },
+    ],
   },
   {
     code: "sdn",
@@ -354,6 +646,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "21.838183 23.146564 38.584046 8.676071",
     width: 683.29602,
     height: 616.13123,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/sdn.svg",
+        width: 344.29,
+        height: 241.4,
+      },
+    ],
   },
   {
     code: "tun",
@@ -364,6 +665,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 459.98,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/tun.svg",
+        width: 285.4,
+        height: 343.4,
+      },
+    ],
   },
   {
     code: "bwa",
@@ -374,6 +684,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "19.999295 -17.781145 29.361976 -26.908749",
     width: 612.61725,
     height: 643.13147,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/bwa.svg",
+        width: 285.4,
+        height: 292.4,
+      },
+    ],
   },
   {
     code: "swz",
@@ -384,6 +703,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 727.13,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/swz.svg",
+        width: 138.18,
+        height: 190.4,
+      },
+    ],
   },
   {
     code: "lso",
@@ -394,6 +722,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 964.0,
     height: 953.84,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/lso.svg",
+        width: 255.96,
+        height: 241.4,
+      },
+    ],
   },
   {
     code: "nam",
@@ -404,6 +741,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "11.733827 -16.959226 25.258427 -28.970361",
     width: 612.0,
     height: 588.46997,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/nam.svg",
+        width: 285.4,
+        height: 241.4,
+      },
+    ],
   },
   {
     code: "zaf",
@@ -414,6 +760,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 676.3,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/zaf.svg",
+        width: 226.51,
+        height: 241.4,
+      },
+    ],
   },
   {
     code: "ben",
@@ -424,6 +779,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 475.18,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/ben.svg",
+        width: 197.07,
+        height: 292.4,
+      },
+    ],
   },
   {
     code: "bfa",
@@ -434,6 +798,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "-5.517935 15.081041 2.405898 9.401674",
     width: 1086.3866,
     height: 792.14117,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/bfa.svg",
+        width: 362.17,
+        height: 259.52,
+      },
+    ],
   },
   {
     code: "cpv",
@@ -444,6 +817,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "-25.361959 17.205510 -22.664740 14.801614",
     width: 859.93915,
     height: 792.58252,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/cpv.svg",
+        width: 361.03,
+        height: 402.08,
+      },
+    ],
   },
   {
     code: "civ",
@@ -454,6 +836,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "-8.6020589 10.7400151 -2.493031 4.3510552",
     width: 799.06,
     height: 842.07001,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/civ.svg",
+        width: 314.85,
+        height: 292.4,
+      },
+    ],
   },
   {
     code: "gmb",
@@ -464,6 +855,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 964.0,
     height: 249.45,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/gmb.svg",
+        width: 226.51,
+        height: 139.4,
+      },
+    ],
   },
   {
     code: "gha",
@@ -474,6 +874,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 661.86,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/gha.svg",
+        width: 197.07,
+        height: 241.4,
+      },
+    ],
   },
   {
     code: "gin",
@@ -484,6 +893,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "-15.079287 12.679208 -7.634996 7.188055",
     width: 1224.7562,
     height: 911.37109,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/gin.svg",
+        width: 361.03,
+        height: 252.23,
+      },
+    ],
   },
   {
     code: "gnb",
@@ -494,6 +912,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 964.0,
     height: 575.66,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/gnb.svg",
+        width: 255.96,
+        height: 190.4,
+      },
+    ],
   },
   {
     code: "lbr",
@@ -504,6 +931,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 928.42,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/lbr.svg",
+        width: 314.85,
+        height: 292.4,
+      },
+    ],
   },
   {
     code: "mli",
@@ -514,6 +950,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "-12.243005 25.000722 4.244202 10.160296",
     width: 650.36279,
     height: 612.33221,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/mli.svg",
+        width: 255.96,
+        height: 190.4,
+      },
+    ],
   },
   {
     code: "mrt",
@@ -524,6 +969,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 873.85,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/mrt.svg",
+        width: 255.96,
+        height: 292.4,
+      },
+    ],
   },
   {
     code: "ner",
@@ -534,6 +988,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 964.0,
     height: 758.7,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/ner.svg",
+        width: 285.4,
+        height: 139.4,
+      },
+    ],
   },
   {
     code: "nga",
@@ -544,6 +1007,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "2.667421 13.892750 14.680752 4.269658",
     width: 744.24182,
     height: 599.92847,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/nga.svg",
+        width: 360.35,
+        height: 307.58,
+      },
+    ],
   },
   {
     code: "shn",
@@ -564,6 +1036,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 964.0,
     height: 711.15,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/sen.svg",
+        width: 285.4,
+        height: 241.4,
+      },
+    ],
   },
   {
     code: "sle",
@@ -574,6 +1055,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 935.63,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/sle.svg",
+        width: 167.62,
+        height: 139.4,
+      },
+    ],
   },
   {
     code: "tgo",
@@ -584,6 +1074,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 371.37,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/africa/tgo.svg",
+        width: 138.18,
+        height: 241.4,
+      },
+    ],
   },
   {
     code: "aia",
@@ -604,6 +1103,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 796.63,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/atg.svg",
+        width: 314.85,
+        height: 292.4,
+      },
+    ],
   },
   {
     code: "abw",
@@ -624,6 +1132,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "-80.474946 27.933781 -72.712069 20.912131",
     width: 662.04279,
     height: 594.41541,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/bhs.svg",
+        width: 363.87,
+        height: 353.64,
+      },
+    ],
   },
   {
     code: "brb",
@@ -634,6 +1151,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 747.1,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/brb.svg",
+        width: 226.51,
+        height: 292.4,
+      },
+    ],
   },
   {
     code: "bes",
@@ -674,6 +1200,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "-84.951889 23.276752 -74.132223 19.825899",
     width: 774.25848,
     height: 264.93973,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/cub.svg",
+        width: 362.66,
+        height: 150.98,
+      },
+    ],
   },
   {
     code: "cuw",
@@ -694,6 +1229,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 516.3,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/dma.svg",
+        width: 197.07,
+        height: 343.4,
+      },
+    ],
   },
   {
     code: "dom",
@@ -704,6 +1248,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 964.0,
     height: 666.7,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/dom.svg",
+        width: 360.35,
+        height: 228.03,
+      },
+    ],
   },
   {
     code: "grd",
@@ -714,6 +1267,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 721.43,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/grd.svg",
+        width: 255.96,
+        height: 292.4,
+      },
+    ],
   },
   {
     code: "glp",
@@ -734,6 +1296,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "-74.480910 20.089566 -71.621754 18.020528",
     width: 774.57153,
     height: 593.52094,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/hti.svg",
+        width: 226.51,
+        height: 241.4,
+      },
+    ],
   },
   {
     code: "jam",
@@ -744,6 +1315,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "-78.368846 18.525310 -76.183159 17.705724",
     width: 763.75397,
     height: 302.27267,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/jam.svg",
+        width: 357.71,
+        height: 182.23,
+      },
+    ],
   },
   {
     code: "mtq",
@@ -794,6 +1374,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 921.07,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/kna.svg",
+        width: 344.29,
+        height: 343.4,
+      },
+    ],
   },
   {
     code: "lca",
@@ -804,6 +1393,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 480.35,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/lca.svg",
+        width: 197.07,
+        height: 292.4,
+      },
+    ],
   },
   {
     code: "spm",
@@ -824,6 +1422,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 407.49,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/vct.svg",
+        width: 197.07,
+        height: 292.4,
+      },
+    ],
   },
   {
     code: "tto",
@@ -834,6 +1441,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 964.0,
     height: 928.31,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/tto.svg",
+        width: 344.29,
+        height: 394.4,
+      },
+    ],
   },
   {
     code: "tca",
@@ -864,6 +1480,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 614.13,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/blz.svg",
+        width: 167.62,
+        height: 241.4,
+      },
+    ],
   },
   {
     code: "cri",
@@ -874,6 +1499,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "-85.951112 11.216982 -82.555690 8.032245",
     width: 648.29871,
     height: 612.98956,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/cri.svg",
+        width: 197.07,
+        height: 190.4,
+      },
+    ],
   },
   {
     code: "slv",
@@ -884,6 +1518,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 964.0,
     height: 531.54,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/slv.svg",
+        width: 344.29,
+        height: 241.4,
+      },
+    ],
   },
   {
     code: "gtm",
@@ -894,6 +1537,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "-92.234204 17.815697 -88.230725 13.740021",
     width: 563.42047,
     height: 594.59253,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/gtm.svg",
+        width: 358.71,
+        height: 214.77,
+      },
+    ],
   },
   {
     code: "hnd",
@@ -904,6 +1556,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "-89.351340 17.418870 -83.127223 12.984061",
     width: 710.27893,
     height: 521.52246,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/hnd.svg",
+        width: 314.85,
+        height: 343.4,
+      },
+    ],
   },
   {
     code: "nic",
@@ -914,6 +1575,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "-87.690700 15.026288 -82.737853 10.707073",
     width: 594.9704,
     height: 529.08319,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/nic.svg",
+        width: 285.4,
+        height: 292.4,
+      },
+    ],
   },
   {
     code: "pan",
@@ -924,6 +1594,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "-83.052241 9.647779 -77.158488 7.203556",
     width: 763.66486,
     height: 318.02075,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/pan.svg",
+        width: 314.85,
+        height: 190.4,
+      },
+    ],
   },
   {
     code: "bmu",
@@ -944,6 +1623,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "-141.007366 83.116658 -52.648425 41.730628",
     width: 792.48273,
     height: 1030.8354,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/can.svg",
+        width: 344.29,
+        height: 292.4,
+      },
+    ],
   },
   {
     code: "grl",
@@ -964,6 +1652,34 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "-118.369112 32.716750 -86.725536 14.531518",
     width: 792.41846,
     height: 497.54324,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/mex.svg",
+        width: 361.63,
+        height: 238.38,
+      },
+    ],
+  },
+  {
+    code: "usa",
+    name: "United States",
+    region: "Americas",
+    group: "North America",
+    file: null,
+    geoViewBox: null,
+    width: 364.51,
+    height: 197.73,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/usa.svg",
+        width: 364.51,
+        height: 197.73,
+      },
+    ],
   },
   {
     code: "arg",
@@ -974,6 +1690,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "-73.584888 -21.778101 -53.646671 -55.053654",
     width: 361.54608,
     height: 792.5788,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/arg.svg",
+        width: 314.85,
+        height: 547.4,
+      },
+    ],
   },
   {
     code: "bol",
@@ -984,6 +1709,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "-69.657430 -9.678570 -57.519879 -22.902203",
     width: 612.67145,
     height: 692.763,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/bol.svg",
+        width: 197.07,
+        height: 241.4,
+      },
+    ],
   },
   {
     code: "bra",
@@ -994,6 +1728,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "-74.008595 5.275696 -34.789914 -33.743888",
     width: 612.51611,
     height: 639.04297,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/bra.svg",
+        width: 358.71,
+        height: 305.52,
+      },
+    ],
   },
   {
     code: "chl",
@@ -1004,6 +1747,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 830.77,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/chl.svg",
+        width: 197.07,
+        height: 598.4,
+      },
+    ],
   },
   {
     code: "col",
@@ -1014,6 +1766,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "-81.721283 12.590653 -66.868938 -4.237159",
     width: 612.82184,
     height: 693.68036,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/col.svg",
+        width: 357.71,
+        height: 475.11,
+      },
+    ],
   },
   {
     code: "ecu",
@@ -1024,6 +1785,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 964.0,
     height: 382.77,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/ecu.svg",
+        width: 359.59,
+        height: 285.42,
+      },
+    ],
   },
   {
     code: "flk",
@@ -1054,6 +1824,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 647.07,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/guy.svg",
+        width: 226.51,
+        height: 241.4,
+      },
+    ],
   },
   {
     code: "pry",
@@ -1064,6 +1843,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "-62.638139 -19.287659 -54.258562 -27.581759",
     width: 552.07288,
     height: 594.58716,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/pry.svg",
+        width: 285.4,
+        height: 292.4,
+      },
+    ],
   },
   {
     code: "per",
@@ -1074,6 +1862,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "-81.390559 -0.036136 -68.672457 -18.388935",
     width: 542.76703,
     height: 792.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/per.svg",
+        width: 357.71,
+        height: 377.48,
+      },
+    ],
   },
   {
     code: "sur",
@@ -1084,6 +1881,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 939.35,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/sur.svg",
+        width: 255.96,
+        height: 190.4,
+      },
+    ],
   },
   {
     code: "ury",
@@ -1094,6 +1900,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "-58.439112 -30.085215 -53.169667 -35.031419",
     width: 547.23975,
     height: 594.42578,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/ury.svg",
+        width: 314.85,
+        height: 343.4,
+      },
+    ],
   },
   {
     code: "ven",
@@ -1104,6 +1919,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "-73.388293 12.543709 -59.804557 0.644674",
     width: 600.57019,
     height: 527.14868,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/americas/ven.svg",
+        width: 360.35,
+        height: 267.8,
+      },
+    ],
   },
   {
     code: "kaz",
@@ -1114,6 +1938,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "46.489440 55.432742 87.315881 40.549293",
     width: 792.54694,
     height: 434.92221,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/kaz.svg",
+        width: 357.71,
+        height: 231.05,
+      },
+    ],
   },
   {
     code: "kgz",
@@ -1124,6 +1957,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "69.259411 43.256543 80.288715 39.169714",
     width: 792.38214,
     height: 389.39474,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/kgz.svg",
+        width: 255.96,
+        height: 190.4,
+      },
+    ],
   },
   {
     code: "tjk",
@@ -1134,6 +1976,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "67.386673 41.042591 75.137834 36.671535",
     width: 792.50275,
     height: 572.02728,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/tjk.svg",
+        width: 167.62,
+        height: 190.4,
+      },
+    ],
   },
   {
     code: "tkm",
@@ -1144,6 +1995,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 964.0,
     height: 668.47,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/tkm.svg",
+        width: 197.07,
+        height: 139.4,
+      },
+    ],
   },
   {
     code: "uzb",
@@ -1154,6 +2014,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "55.997099 45.594337 73.133286 37.176101",
     width: 792.4873,
     height: 516.87848,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/uzb.svg",
+        width: 344.29,
+        height: 190.4,
+      },
+    ],
   },
   {
     code: "chn",
@@ -1164,6 +2033,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "73.554302 53.561780 134.775703 18.155060",
     width: 774.04419,
     height: 569.65088,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/chn.svg",
+        width: 357.71,
+        height: 475.11,
+      },
+    ],
   },
   {
     code: "hkg",
@@ -1184,6 +2062,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "123.658963 45.523885 145.820743 24.217586",
     width: 437.33432,
     height: 516.01587,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/jpn.svg",
+        width: 364.51,
+        height: 351.14,
+      },
+    ],
   },
   {
     code: "mng",
@@ -1194,6 +2081,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 964.0,
     height: 467.73,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/mng.svg",
+        width: 360.35,
+        height: 188.26,
+      },
+    ],
   },
   {
     code: "prk",
@@ -1204,6 +2100,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 892.25,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/prk.svg",
+        width: 255.96,
+        height: 241.4,
+      },
+    ],
   },
   {
     code: "kor",
@@ -1214,6 +2119,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "125.384480 38.612150 130.921968 33.194037",
     width: 524.23737,
     height: 630.5871,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/kor.svg",
+        width: 285.4,
+        height: 394.4,
+      },
+    ],
   },
   {
     code: "twn",
@@ -1234,6 +2148,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "19.642502 81.857875 190.345967 41.185573",
     width: 1224.449,
     height: 760.6203,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/rus.svg",
+        width: 367.83,
+        height: 167.26,
+      },
+    ],
   },
   {
     code: "brn",
@@ -1244,6 +2167,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "114.121199 5.044250 115.370668 4.021968",
     width: 972.25623,
     height: 792.52155,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/brn.svg",
+        width: 226.51,
+        height: 139.4,
+      },
+    ],
   },
   {
     code: "khm",
@@ -1254,6 +2186,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "102.335249 14.688294 107.630467 9.913108",
     width: 654.53528,
     height: 600.52826,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/khm.svg",
+        width: 344.29,
+        height: 343.4,
+      },
+    ],
   },
   {
     code: "idn",
@@ -1264,6 +2205,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "95.220250 7.356505 141.009728 -10.946766",
     width: 792.54596,
     height: 316.66394,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/idn.svg",
+        width: 362.66,
+        height: 406.16,
+      },
+    ],
   },
   {
     code: "lao",
@@ -1274,6 +2224,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "100.083214 22.502872 107.694830 13.909720",
     width: 493.32135,
     height: 589.43195,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/lao.svg",
+        width: 358.71,
+        height: 396.27,
+      },
+    ],
   },
   {
     code: "mys",
@@ -1284,6 +2243,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "99.639555 7.364329 119.270884 0.853582",
     width: 792.50256,
     height: 262.17609,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/mys.svg",
+        width: 357.71,
+        height: 279.86,
+      },
+    ],
   },
   {
     code: "mmr",
@@ -1294,6 +2262,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "92.171808 28.547835 101.170272 9.599094",
     width: 265.80081,
     height: 588.87164,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/mmr.svg",
+        width: 226.51,
+        height: 343.4,
+      },
+    ],
   },
   {
     code: "phl",
@@ -1304,6 +2281,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "116.927573 20.834769 126.606549 4.640292",
     width: 702.39001,
     height: 1209.4381,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/phl.svg",
+        width: 366.93,
+        height: 376.43,
+      },
+    ],
   },
   {
     code: "sgp",
@@ -1314,6 +2300,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "103.618748 1.470961 104.084977 1.179887",
     width: 800.49158,
     height: 496.70999,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/sgp.svg",
+        width: 197.07,
+        height: 139.4,
+      },
+    ],
   },
   {
     code: "tha",
@@ -1324,6 +2319,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "97.344728 20.463430 105.640023 5.614417",
     width: 559.57092,
     height: 1024.7631,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/tha.svg",
+        width: 361.63,
+        height: 663.2,
+      },
+    ],
   },
   {
     code: "tls",
@@ -1334,6 +2338,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 964.0,
     height: 549.46,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/tls.svg",
+        width: 359.59,
+        height: 158.25,
+      },
+    ],
   },
   {
     code: "vnm",
@@ -1344,6 +2357,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "102.143498 23.393563 109.460943 8.562136",
     width: 381.07504,
     height: 800.61719,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/vnm.svg",
+        width: 360.35,
+        height: 585.99,
+      },
+    ],
   },
   {
     code: "afg",
@@ -1354,6 +2376,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 964.0,
     height: 736.83,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/afg.svg",
+        width: 359.59,
+        height: 327.81,
+      },
+    ],
   },
   {
     code: "bgd",
@@ -1364,6 +2395,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "88.010067 26.635299 92.674283 20.740327",
     width: 437.80637,
     height: 601.16034,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/bgd.svg",
+        width: 197.07,
+        height: 190.4,
+      },
+    ],
   },
   {
     code: "btn",
@@ -1374,6 +2414,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "88.750749 28.232677 92.125716 26.697522",
     width: 792.44208,
     height: 404.41379,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/btn.svg",
+        width: 357.71,
+        height: 231.05,
+      },
+    ],
   },
   {
     code: "ind",
@@ -1384,6 +2433,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "68.184010 37.084109 97.418146 6.753659",
     width: 611.85999,
     height: 695.70178,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/ind.svg",
+        width: 360.35,
+        height: 387.12,
+      },
+    ],
   },
   {
     code: "irn",
@@ -1394,6 +2452,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "44.032695 39.782056 63.333337 24.809394",
     width: 654.51147,
     height: 593.71021,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/irn.svg",
+        width: 358.71,
+        height: 305.52,
+      },
+    ],
   },
   {
     code: "mdv",
@@ -1404,6 +2471,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 123.7,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/mdv.svg",
+        width: 362.17,
+        height: 393.75,
+      },
+    ],
   },
   {
     code: "npl",
@@ -1414,6 +2490,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "80.051163 30.431317 88.193593 26.348125",
     width: 800.36517,
     height: 454.28867,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/npl.svg",
+        width: 357.71,
+        height: 231.05,
+      },
+    ],
   },
   {
     code: "pak",
@@ -1424,6 +2509,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "60.896610 37.095717 77.843840 23.705520",
     width: 656.1684,
     height: 600.2663,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/pak.svg",
+        width: 226.51,
+        height: 241.4,
+      },
+    ],
   },
   {
     code: "lka",
@@ -1434,6 +2528,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "79.649879 9.836125 81.878908 5.918161",
     width: 449.68774,
     height: 792.54926,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/lka.svg",
+        width: 285.4,
+        height: 445.4,
+      },
+    ],
   },
   {
     code: "arm",
@@ -1444,6 +2547,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "43.454090 41.303028 46.630286 38.832890",
     width: 792.57129,
     height: 802.40002,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/arm.svg",
+        width: 285.4,
+        height: 241.4,
+      },
+    ],
   },
   {
     code: "aze",
@@ -1454,6 +2566,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "44.760482 41.906070 50.614493 38.353659",
     width: 774.02289,
     height: 612.39087,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/aze.svg",
+        width: 364.8,
+        height: 313.14,
+      },
+    ],
   },
   {
     code: "bhr",
@@ -1464,6 +2585,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "50.229512 26.288813 50.824924 25.571749",
     width: 460.0145,
     height: 612.49261,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/bhr.svg",
+        width: 226.51,
+        height: 241.4,
+      },
+    ],
   },
   {
     code: "cyp",
@@ -1474,6 +2604,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 964.0,
     height: 577.51,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/cyp.svg",
+        width: 197.07,
+        height: 139.4,
+      },
+    ],
   },
   {
     code: "geo",
@@ -1484,6 +2623,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "40.010579 43.584829 46.721888 41.064411",
     width: 792.50702,
     height: 401.40411,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/geo.svg",
+        width: 314.85,
+        height: 190.4,
+      },
+    ],
   },
   {
     code: "irq",
@@ -1494,6 +2642,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "38.793603 37.380645 48.575916 29.061208",
     width: 584.2276,
     height: 594.15344,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/irq.svg",
+        width: 314.85,
+        height: 292.4,
+      },
+    ],
   },
   {
     code: "isr",
@@ -1504,6 +2661,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "34.228663 33.434207 35.935383 29.496766",
     width: 294.62534,
     height: 792.60406,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/isr.svg",
+        width: 138.18,
+        height: 292.4,
+      },
+    ],
   },
   {
     code: "jor",
@@ -1514,6 +2680,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 858.27,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/jor.svg",
+        width: 226.51,
+        height: 241.4,
+      },
+    ],
   },
   {
     code: "kwt",
@@ -1524,6 +2699,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 964.0,
     height: 914.65,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/kwt.svg",
+        width: 197.07,
+        height: 190.4,
+      },
+    ],
   },
   {
     code: "lbn",
@@ -1534,6 +2718,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 743.93,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/lbn.svg",
+        width: 197.07,
+        height: 190.4,
+      },
+    ],
   },
   {
     code: "omn",
@@ -1544,6 +2737,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 722.98,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/omn.svg",
+        width: 226.51,
+        height: 343.4,
+      },
+    ],
   },
   {
     code: "pse",
@@ -1554,6 +2756,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "34.228663 33.434207 35.935383 29.496766",
     width: 294.61548,
     height: 792.60669,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/pse.svg",
+        width: 138.18,
+        height: 190.4,
+      },
+    ],
   },
   {
     code: "qat",
@@ -1564,6 +2775,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "50.749718 26.184377 51.647507 24.464491",
     width: 290.82999,
     height: 613.034,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/qat.svg",
+        width: 167.62,
+        height: 241.4,
+      },
+    ],
   },
   {
     code: "sau",
@@ -1574,6 +2794,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 964.0,
     height: 795.47,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/sau.svg",
+        width: 255.96,
+        height: 292.4,
+      },
+    ],
   },
   {
     code: "syr",
@@ -1584,6 +2813,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "35.715460 37.318691 42.385256 32.311135",
     width: 659.11542,
     height: 600.52509,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/syr.svg",
+        width: 314.85,
+        height: 241.4,
+      },
+    ],
   },
   {
     code: "tur",
@@ -1594,6 +2832,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "25.664066 42.105360 44.819234 35.806126",
     width: 792.5976,
     height: 334.55841,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/tur.svg",
+        width: 365.75,
+        height: 164.99,
+      },
+    ],
   },
   {
     code: "are",
@@ -1604,6 +2851,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "51.530570 26.079028 56.382213 22.496694",
     width: 760.1441,
     height: 612.53363,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/are.svg",
+        width: 226.51,
+        height: 190.4,
+      },
+    ],
   },
   {
     code: "yem",
@@ -1614,6 +2870,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "41.814080 19.005793 54.536672 12.124339",
     width: 792.7807,
     height: 442.75464,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/asia/yem.svg",
+        width: 314.85,
+        height: 343.4,
+      },
+    ],
   },
   {
     code: "blr",
@@ -1624,6 +2889,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "23.179154 56.172064 32.779653 51.262469",
     width: 709.60931,
     height: 612.51825,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/blr.svg",
+        width: 197.07,
+        height: 190.4,
+      },
+    ],
   },
   {
     code: "bgr",
@@ -1634,6 +2908,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "22.356261 44.216661 28.610539 41.235449",
     width: 612.53589,
     height: 396.54724,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/bgr.svg",
+        width: 360.35,
+        height: 228.03,
+      },
+    ],
   },
   {
     code: "cze",
@@ -1644,6 +2927,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 964.0,
     height: 553.97,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/cze.svg",
+        width: 314.85,
+        height: 241.4,
+      },
+    ],
   },
   {
     code: "hun",
@@ -1654,6 +2946,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "16.113807 48.586431 22.897693 45.736783",
     width: 612.70709,
     height: 377.70581,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/hun.svg",
+        width: 362.66,
+        height: 214.77,
+      },
+    ],
   },
   {
     code: "mda",
@@ -1664,6 +2965,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "26.648880 48.495697 30.181636 45.461699",
     width: 612.55542,
     height: 768.87463,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/mda.svg",
+        width: 360.35,
+        height: 426.9,
+      },
+    ],
   },
   {
     code: "pol",
@@ -1674,6 +2984,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "14.122232 54.834941 24.149724 49.002699",
     width: 612.75696,
     height: 577.23169,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/pol.svg",
+        width: 314.85,
+        height: 241.4,
+      },
+    ],
   },
   {
     code: "rou",
@@ -1684,6 +3003,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "20.262217 48.2623309 29.713041 43.617249",
     width: 612.36395,
     height: 432.29416,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/rou.svg",
+        width: 361.03,
+        height: 289.7,
+      },
+    ],
   },
   {
     code: "svk",
@@ -1694,6 +3022,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "16.834315 49.614067 22.568332 47.731105",
     width: 612.6908,
     height: 304.02798,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/svk.svg",
+        width: 285.4,
+        height: 139.4,
+      },
+    ],
   },
   {
     code: "ukr",
@@ -1704,6 +3041,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "22.138577 52.380834 40.220623 44.387017",
     width: 612.47321,
     height: 408.0199,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/ukr.svg",
+        width: 359.59,
+        height: 200.64,
+      },
+    ],
   },
   {
     code: "dnk",
@@ -1714,6 +3060,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 964.0,
     height: 781.32,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/dnk.svg",
+        width: 226.51,
+        height: 190.4,
+      },
+    ],
   },
   {
     code: "est",
@@ -1724,6 +3079,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 964.0,
     height: 622.99,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/est.svg",
+        width: 357.71,
+        height: 231.05,
+      },
+    ],
   },
   {
     code: "fro",
@@ -1744,6 +3108,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "19.474484 70.092780 31.590203 59.808490",
     width: 387.89114,
     height: 786.97955,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/fin.svg",
+        width: 314.85,
+        height: 292.4,
+      },
+    ],
   },
   {
     code: "isl",
@@ -1754,6 +3127,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "-24.531109 66.574598 -13.490355 63.377379",
     width: 612.70581,
     height: 419.48148,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/isl.svg",
+        width: 255.96,
+        height: 190.4,
+      },
+    ],
   },
   {
     code: "irl",
@@ -1764,6 +3146,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "-10.617532 55.384216 -5.429631 51.419751",
     width: 605.68188,
     height: 775.40155,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/irl.svg",
+        width: 357.71,
+        height: 377.48,
+      },
+    ],
   },
   {
     code: "lva",
@@ -1774,6 +3165,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "20.971879 58.085952 28.243214 55.672529",
     width: 1224.4357,
     height: 742.5733,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/lva.svg",
+        width: 366.64,
+        height: 196.47,
+      },
+    ],
   },
   {
     code: "ltu",
@@ -1784,6 +3184,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "20.953832 56.446758 26.838033 53.898896",
     width: 786.7829,
     height: 595.54944,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/ltu.svg",
+        width: 255.96,
+        height: 241.4,
+      },
+    ],
   },
   {
     code: "nor",
@@ -1794,6 +3203,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "4.641249 71.184669 31.063204 57.979819",
     width: 607.34009,
     height: 722.37451,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/nor.svg",
+        width: 285.4,
+        height: 547.4,
+      },
+    ],
   },
   {
     code: "sjm",
@@ -1814,6 +3232,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "11.105169 69.061149 24.170696 55.338154",
     width: 345.62482,
     height: 792.52374,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/swe.svg",
+        width: 285.4,
+        height: 394.4,
+      },
+    ],
   },
   {
     code: "gbr",
@@ -1824,6 +3251,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "-10.476361 60.846142 1.765083 49.162600",
     width: 628.09174,
     height: 1051.4788,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/gbr.svg",
+        width: 366.93,
+        height: 515.0,
+      },
+    ],
   },
   {
     code: "alb",
@@ -1834,6 +3270,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 430.14,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/alb.svg",
+        width: 226.51,
+        height: 292.4,
+      },
+    ],
   },
   {
     code: "and",
@@ -1844,6 +3289,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "1.409450 42.654907 1.786860 42.426982",
     width: 792.0,
     height: 646.81,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/and.svg",
+        width: 197.07,
+        height: 190.4,
+      },
+    ],
   },
   {
     code: "bih",
@@ -1854,6 +3308,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "15.714400 45.275910 19.625600 42.560878",
     width: 612.56665,
     height: 588.48553,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/bih.svg",
+        width: 285.4,
+        height: 292.4,
+      },
+    ],
   },
   {
     code: "hrv",
@@ -1864,6 +3327,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "13.491998 46.542613 19.405604 42.403924",
     width: 612.4892,
     height: 599.41095,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/hrv.svg",
+        width: 344.29,
+        height: 292.4,
+      },
+    ],
   },
   {
     code: "grc",
@@ -1874,6 +3346,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "19.374078 41.749800 29.608925 34.800800",
     width: 918.78973,
     height: 792.42786,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/grc.svg",
+        width: 359.59,
+        height: 285.42,
+      },
+    ],
   },
   {
     code: "ita",
@@ -1884,6 +3365,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "6.624486 47.092916 18.521301 35.490303",
     width: 610.30981,
     height: 792.58575,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/ita.svg",
+        width: 367.06,
+        height: 299.11,
+      },
+    ],
   },
   {
     code: "xkx",
@@ -1904,6 +3394,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "14.182891 36.082376 14.576552 35.805673",
     width: 916.64319,
     height: 792.52557,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/mlt.svg",
+        width: 364.2,
+        height: 339.02,
+      },
+    ],
   },
   {
     code: "mne",
@@ -1914,6 +3413,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "18.438402 43.565072 20.376798 41.848772",
     width: 612.50226,
     height: 735.39343,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/mne.svg",
+        width: 344.29,
+        height: 292.4,
+      },
+    ],
   },
   {
     code: "mkd",
@@ -1924,6 +3432,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "20.455561 42.338669 23.006302 40.855173",
     width: 774.91754,
     height: 600.5036,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/mkd.svg",
+        width: 364.51,
+        height: 248.87,
+      },
+    ],
   },
   {
     code: "prt",
@@ -1934,6 +3451,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 964.0,
     height: 463.5,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/prt.svg",
+        width: 344.29,
+        height: 394.4,
+      },
+    ],
   },
   {
     code: "smr",
@@ -1944,6 +3470,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 781.61,
     height: 964.0,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/smr.svg",
+        width: 197.07,
+        height: 241.4,
+      },
+    ],
   },
   {
     code: "srb",
@@ -1954,6 +3489,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "18.814718 46.190251 23.006586 41.783590",
     width: 544.1554,
     height: 792.53302,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/srb.svg",
+        width: 344.29,
+        height: 445.4,
+      },
+    ],
   },
   {
     code: "svn",
@@ -1964,6 +3508,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "13.373053 46.875889 16.594476 45.422323",
     width: 612.85449,
     height: 397.89349,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/svn.svg",
+        width: 367.63,
+        height: 264.49,
+      },
+    ],
   },
   {
     code: "esp",
@@ -1974,6 +3527,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "-18.161674 43.794381 4.332045 27.636889",
     width: 612.91315,
     height: 543.61902,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/esp.svg",
+        width: 363.1,
+        height: 326.21,
+      },
+    ],
   },
   {
     code: "vat",
@@ -1984,6 +3546,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 964.0,
     height: 749.7,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/vat.svg",
+        width: 79.29,
+        height: 88.4,
+      },
+    ],
   },
   {
     code: "aut",
@@ -1994,6 +3565,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "9.500931 49.015279 17.163182 46.371323",
     width: 612.93958,
     height: 313.54865,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/aut.svg",
+        width: 344.29,
+        height: 190.4,
+      },
+    ],
   },
   {
     code: "bel",
@@ -2004,6 +3584,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "23.179154 56.172064 32.779653 51.262469",
     width: 752.16895,
     height: 611.36615,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/bel.svg",
+        width: 285.4,
+        height: 190.4,
+      },
+    ],
   },
   {
     code: "fra",
@@ -2014,6 +3603,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "-4.796120 51.089515 9.560553 41.363289",
     width: 596.41547,
     height: 584.5448,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/fra.svg",
+        width: 364.51,
+        height: 376.71,
+      },
+    ],
   },
   {
     code: "deu",
@@ -2024,6 +3622,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "5.865010 55.057722 15.043380 47.269133",
     width: 585.5141,
     height: 792.66785,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/deu.svg",
+        width: 285.4,
+        height: 343.4,
+      },
+    ],
   },
   {
     code: "lie",
@@ -2034,6 +3641,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "9.472461 47.271742 9.637517 47.047365",
     width: 397.85312,
     height: 792.69513,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/lie.svg",
+        width: 226.51,
+        height: 292.4,
+      },
+    ],
   },
   {
     code: "lux",
@@ -2044,6 +3660,34 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "5.736110 50.183529 6.530375 49.447341",
     width: 553.3761,
     height: 792.6264,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/lux.svg",
+        width: 138.18,
+        height: 139.4,
+      },
+    ],
+  },
+  {
+    code: "mco",
+    name: "Monaco",
+    region: "Europe",
+    group: "Western Europe",
+    file: null,
+    geoViewBox: null,
+    width: 79.29,
+    height: 88.4,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/mco.svg",
+        width: 79.29,
+        height: 88.4,
+      },
+    ],
   },
   {
     code: "nld",
@@ -2054,6 +3698,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "3.359403 53.560406 7.227496 50.750938",
     width: 612.54211,
     height: 723.61865,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/nld.svg",
+        width: 357.71,
+        height: 328.67,
+      },
+    ],
   },
   {
     code: "che",
@@ -2064,6 +3717,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "5.956532 47.808048 10.492377 45.817216",
     width: 1224.3984,
     height: 783.07391,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/europe/che.svg",
+        width: 360.35,
+        height: 228.03,
+      },
+    ],
   },
   {
     code: "aus",
@@ -2074,6 +3736,15 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "112.921259 -10.119286 153.638701 -43.643406",
     width: 442.48889,
     height: 415.55103,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/oceania/aus.svg",
+        width: 344.29,
+        height: 292.4,
+      },
+    ],
   },
   {
     code: "cck",
@@ -2094,6 +3765,53 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: "165.866591 -34.392118 183.847367 -52.610589",
     width: 701.42358,
     height: 988.42462,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/oceania/nzl.svg",
+        width: 361.03,
+        height: 477.0,
+      },
+    ],
+  },
+  {
+    code: "fji",
+    name: "Fiji",
+    region: "Oceania",
+    group: "Melanesia",
+    file: null,
+    geoViewBox: null,
+    width: 226.51,
+    height: 241.4,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/oceania/fji.svg",
+        width: 226.51,
+        height: 241.4,
+      },
+    ],
+  },
+  {
+    code: "png",
+    name: "Papua New Guinea",
+    region: "Oceania",
+    group: "Melanesia",
+    file: null,
+    geoViewBox: null,
+    width: 359.59,
+    height: 370.2,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/oceania/png.svg",
+        width: 359.59,
+        height: 370.2,
+      },
+    ],
   },
   {
     code: "slb",
@@ -2104,6 +3822,34 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 964.0,
     height: 421.61,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/oceania/slb.svg",
+        width: 358.71,
+        height: 305.52,
+      },
+    ],
+  },
+  {
+    code: "vut",
+    name: "Vanuatu",
+    region: "Oceania",
+    group: "Melanesia",
+    file: null,
+    geoViewBox: null,
+    width: 314.85,
+    height: 292.4,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/oceania/vut.svg",
+        width: 314.85,
+        height: 292.4,
+      },
+    ],
   },
   {
     code: "gum",
@@ -2116,6 +3862,82 @@ export const MAPS: readonly SvgMap[] = [
     height: 964.0,
   },
   {
+    code: "kir",
+    name: "Kiribati",
+    region: "Oceania",
+    group: "Micronesia",
+    file: null,
+    geoViewBox: null,
+    width: 79.29,
+    height: 88.4,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/oceania/kir.svg",
+        width: 79.29,
+        height: 88.4,
+      },
+    ],
+  },
+  {
+    code: "mhl",
+    name: "Marshall Islands",
+    region: "Oceania",
+    group: "Micronesia",
+    file: null,
+    geoViewBox: null,
+    width: 197.07,
+    height: 88.4,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/oceania/mhl.svg",
+        width: 197.07,
+        height: 88.4,
+      },
+    ],
+  },
+  {
+    code: "fsm",
+    name: "Micronesia",
+    region: "Oceania",
+    group: "Micronesia",
+    file: null,
+    geoViewBox: null,
+    width: 167.62,
+    height: 241.4,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/oceania/fsm.svg",
+        width: 167.62,
+        height: 241.4,
+      },
+    ],
+  },
+  {
+    code: "nru",
+    name: "Nauru",
+    region: "Oceania",
+    group: "Micronesia",
+    file: null,
+    geoViewBox: null,
+    width: 255.96,
+    height: 292.4,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/oceania/nru.svg",
+        width: 255.96,
+        height: 292.4,
+      },
+    ],
+  },
+  {
     code: "mnp",
     name: "Northern Mariana Islands",
     region: "Oceania",
@@ -2124,6 +3946,25 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 174.13,
     height: 964.0,
+  },
+  {
+    code: "plw",
+    name: "Palau",
+    region: "Oceania",
+    group: "Micronesia",
+    file: null,
+    geoViewBox: null,
+    width: 344.29,
+    height: 496.4,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/oceania/plw.svg",
+        width: 344.29,
+        height: 496.4,
+      },
+    ],
   },
   {
     code: "asm",
@@ -2154,6 +3995,53 @@ export const MAPS: readonly SvgMap[] = [
     geoViewBox: null,
     width: 964.0,
     height: 452.37,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/oceania/wsm.svg",
+        width: 314.85,
+        height: 190.4,
+      },
+    ],
+  },
+  {
+    code: "ton",
+    name: "Tonga",
+    region: "Oceania",
+    group: "Polynesia",
+    file: null,
+    geoViewBox: null,
+    width: 255.96,
+    height: 292.4,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/oceania/ton.svg",
+        width: 255.96,
+        height: 292.4,
+      },
+    ],
+  },
+  {
+    code: "tuv",
+    name: "Tuvalu",
+    region: "Oceania",
+    group: "Polynesia",
+    file: null,
+    geoViewBox: null,
+    width: 79.29,
+    height: 88.4,
+    variants: [
+      {
+        id: "hexagon",
+        label: "Hexagon",
+        file: "hexagon/oceania/tuv.svg",
+        width: 79.29,
+        height: 88.4,
+      },
+    ],
   },
   {
     code: "africa",

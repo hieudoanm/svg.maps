@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { FC } from 'react';
 import { getMap, MAPS } from '@svg-maps/data';
-import { mapUrl } from '@/lib/paths';
+import type { SvgMapVariant } from '@svg-maps/data';
+import { mapUrl, variantUrl } from '@/lib/paths';
 import { PiArrowLeft, PiDownloadSimple } from 'react-icons/pi';
 
 interface MapPageProps {
@@ -27,10 +28,41 @@ export async function generateMetadata({
   };
 }
 
+const VariantCard: FC<{ variant: SvgMapVariant }> = ({ variant: v }) => (
+  <div className="card rounded-box border border-base-300 bg-base-200 overflow-hidden">
+    <div className="flex items-center justify-between gap-2 px-4 py-2.5">
+      <span className="text-sm font-semibold">{v.label}</span>
+      <a
+        href={variantUrl(v.file)}
+        download={v.file.split('/').pop()}
+        className="btn btn-ghost btn-xs gap-1">
+        <PiDownloadSimple className="h-3.5 w-3.5" />{' '}
+        {v.file.split('/').pop()}
+      </a>
+    </div>
+    <div className="bg-base-100 flex items-center justify-center p-6">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={variantUrl(v.file)}
+        alt={`${v.label} variant`}
+        className="max-h-[50vh] w-full object-contain"
+      />
+    </div>
+  </div>
+);
+
 const MapPage: FC<MapPageProps> = async ({ params }) => {
   const { code } = await params;
   const map = getMap(code);
-  if (!map) notFound();
+  if (!map || (!map.file && !map.variants?.length)) notFound();
+
+  const variants = map.variants ?? [];
+  const primary = map.file
+    ? { url: mapUrl(map.file), name: map.file.split('/').pop()! }
+    : {
+        url: variantUrl(variants[0].file),
+        name: variants[0].file.split('/').pop()!,
+      };
 
   const index = MAPS.findIndex((m) => m.code === map.code);
   const prev = MAPS[(index - 1 + MAPS.length) % MAPS.length];
@@ -51,7 +83,7 @@ const MapPage: FC<MapPageProps> = async ({ params }) => {
           </h1>
           <p className="text-base-content/60 mt-2 text-sm">
             <code className="bg-base-200 rounded px-1.5 py-0.5">
-              {map.file.split('/').pop()}
+              {primary.name}
             </code>{' '}
             · {map.group ? `${map.group} · ` : ''}
             {map.region}
@@ -67,21 +99,45 @@ const MapPage: FC<MapPageProps> = async ({ params }) => {
           </p>
         </div>
         <a
-          href={mapUrl(map.file)}
-          download={map.file.split('/').pop()}
+          href={primary.url}
+          download={primary.name}
           className="btn btn-primary gap-1.5">
           <PiDownloadSimple className="h-4 w-4" /> Download SVG
         </a>
       </div>
 
-      <div className="card rounded-box border border-base-300 bg-base-200 flex items-center justify-center p-8 md:p-14">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={mapUrl(map.file)}
-          alt={`${map.name} map`}
-          className="max-h-[70vh] w-full object-contain"
-        />
-      </div>
+      {map.file ? (
+        <div className="card rounded-box border border-base-300 bg-base-200 flex items-center justify-center p-8 md:p-14">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={mapUrl(map.file)}
+            alt={`${map.name} map`}
+            className="max-h-[70vh] w-full object-contain"
+          />
+        </div>
+      ) : (
+        <div className="grid gap-6">
+          {variants.map((v) => (
+            <VariantCard key={v.id} variant={v} />
+          ))}
+        </div>
+      )}
+
+      {map.file && variants.length > 0 && (
+        <section className="mt-12">
+          <h2 className="mb-4 text-xl font-bold tracking-tight">
+            Variants{' '}
+            <span className="text-base-content/50 text-sm font-normal">
+              alternative renderings of this map
+            </span>
+          </h2>
+          <div className="grid gap-6">
+            {variants.map((v) => (
+              <VariantCard key={v.id} variant={v} />
+            ))}
+          </div>
+        </section>
+      )}
 
       <div className="mt-8 flex items-center justify-between">
         <Link
